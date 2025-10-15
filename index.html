@@ -1,1 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Autumn</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --bg:#0b0b0c;
+    --card:#0f1113;
+    --muted:#9aa3ad;
+    --accent: linear-gradient(90deg,#ff8a00,#ff3d81);
+    --glass: rgba(255,255,255,0.03);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(800px 400px at 10% 10%, rgba(255,80,120,0.04), transparent 10%),
+      radial-gradient(700px 350px at 90% 90%, rgba(80,160,255,0.03), transparent 10%),
+      var(--bg);
+    color:#e6eef6;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px;
+  }
 
+  .wrap{
+    width:100%;
+    max-width:880px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:14px;
+    padding:36px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+  }
+  .logo{
+    width:72px;height:72px;border-radius:10px;
+    background: linear-gradient(180deg,#ff8a00,#ff3d81);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:20px;color:white;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6), inset 0 -6px 16px rgba(255,255,255,0.06);
+  }
+  h1{margin:0;font-size:28px;letter-spacing:0.4px}
+  p.lead{margin:6px 0 0;color:var(--muted)}
+
+  nav.links{
+    display:flex;
+    gap:10px;
+    margin-top:18px;
+    flex-wrap:wrap;
+  }
+  a.btn{
+    color: #e6eef6;
+    background: var(--glass);
+    padding:10px 14px;
+    border-radius:10px;
+    text-decoration:none;
+    font-size:14px;
+    border:1px solid rgba(255,255,255,0.03);
+  }
+  .grid{
+    display:grid;
+    grid-template-columns: 1fr 320px;
+    gap:22px;
+    margin-top:22px;
+  }
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
+    border-radius:12px;
+    padding:16px;
+    border:1px solid rgba(255,255,255,0.02);
+  }
+  .side{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .avatar{
+    height:120px;width:100%;
+    border-radius:8px;
+    background-image:linear-gradient(135deg,#4b6bff,#7af0c7);
+    display:flex;align-items:center;justify-content:center;font-size:20px;color:white;
+  }
+  small{color:var(--muted)}
+
+  footer{
+    text-align:center;
+    margin-top:18px;
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  /* simple responsive */
+  @media (max-width:880px){
+    .grid{grid-template-columns:1fr; margin-top:18px}
+    .side{order:2}
+  }
+</style>
+</head>
+<body>
+  <main class="wrap" role="main">
+    <header>
+      <div class="logo">Au</div>
+      <div>
+        <h1>Autumn</h1>
+        <p class="lead">small site • thoughts, work, links</p>
+        <nav class="links" aria-label="main links">
+          <a class="btn" href="#work">Work</a>
+          <a class="btn" href="#play">Play</a>
+          <a class="btn" href="#notes">Notes</a>
+          <a class="btn" href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="content area">
+      <div>
+        <article class="card" id="work">
+          <h2 style="margin-top:0">Work</h2>
+          <p class="lead">Short explanation of what you do and links to projects.</p>
+          <ul>
+            <li><a href="#" class="btn">Project One</a></li>
+            <li><a href="#" class="btn">Project Two</a></li>
+          </ul>
+        </article>
+
+        <article class="card" id="play" style="margin-top:12px;">
+          <h2 style="margin-top:0">Play</h2>
+          <p class="lead">Games, streams, whatever you like to do for fun.</p>
+          <p><small>Prefer to keep chats short — ping if you want to collab.</small></p>
+        </article>
+
+        <article class="card" id="notes" style="margin-top:12px;">
+          <h2 style="margin-top:0">Random thoughts</h2>
+          <p class="lead">Short posts or links to longer writing.</p>
+          <p>- Coming soon</p>
+        </article>
+      </div>
+
+      <aside class="side">
+        <div class="card avatar">Autumn</div>
+        <div class="card">
+          <h3 style="margin-top:0">Contact</h3>
+          <p class="lead">Email: <a href="mailto:hello@autumn.example" style="color:inherit">hello@autumn.example</a></p>
+          <p><small>Links</small></p>
+          <p>
+            <a class="btn" href="https://twitter.com">Twitter</a>
+            <a class="btn" href="https://github.com">GitHub</a>
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <small>Made with ❤️ — Autumn • Minimal single-file site</small>
+    </footer>
+  </main>
+
+<script>
+  // tiny progressive enhancement: smooth scroll for internal links
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
+    });
+  });
+</script>
+</body>
+  </html>
